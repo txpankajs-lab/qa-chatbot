@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TS Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="chat-app">
+    <header class="chat-header">
+      <h1>TS Chatbot</h1>
+      <p>A small rule-based bot running on Node.js + TypeScript</p>
+    </header>
+
+    <div id="messages" class="messages" data-testid="messages" aria-live="polite"></div>
+
+    <form id="chat-form" class="chat-form">
+      <input
+        id="chat-input"
+        data-testid="chat-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Type a message... (try 'help')"
+        required
+      />
+      <button type="submit" data-testid="send-button">Send</button>
+    </form>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

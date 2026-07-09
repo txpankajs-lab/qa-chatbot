@@ -1,0 +1,66 @@
+[
+  {
+    "id": "playwright-setup",
+    "topic": "Playwright setup",
+    "keywords": ["playwright", "setup", "install", "installation", "configure", "config"],
+    "answer": "To set up Playwright: 1) Install it with `npm init playwright@latest` (or add `@playwright/test` to an existing project with `npm install -D @playwright/test`). 2) Download the browser binaries with `npx playwright install`. 3) Write tests in a `tests/` folder using `import { test, expect } from '@playwright/test'`. 4) Add a `playwright.config.ts` to set your base URL, browsers, and (optionally) a `webServer` block to auto-start your app. 5) Run tests with `npx playwright test`, or `npx playwright test --headed` to watch them in a real browser window."
+  },
+  {
+    "id": "playwright-webserver",
+    "topic": "Playwright webServer config",
+    "keywords": ["webserver", "web server", "auto start", "start server", "before tests"],
+    "answer": "Playwright's `webServer` option in `playwright.config.ts` can start your app automatically before tests run and shut it down after. Set `command` to the command that boots your app, `url` to a health-check endpoint Playwright should poll, and `reuseExistingServer: true` so it won't restart a server you already have running locally."
+  },
+  {
+    "id": "playwright-locators",
+    "topic": "Playwright locators",
+    "keywords": ["locator", "selector", "find element", "getbytestid", "getbyrole"],
+    "answer": "Playwright recommends user-facing locators over CSS/XPath selectors: `page.getByRole('button', { name: 'Send' })`, `page.getByText('Hello')`, or `page.getByTestId('chat-input')` (when your markup has `data-testid` attributes). These are more resilient to markup changes than raw CSS selectors."
+  },
+  {
+    "id": "gaming-genres",
+    "topic": "Video game genres",
+    "keywords": ["genre", "genres", "types of games", "fps", "moba", "rpg", "battle royale"],
+    "answer": "Common video game genres include: FPS (First-Person Shooter, e.g. combat from a first-person view), RPG (Role-Playing Game, character progression and story), MOBA (Multiplayer Online Battle Arena, team vs team lane-based combat), Battle Royale (many players, shrinking map, last one standing), Platformer, Strategy (RTS/turn-based), Simulation, and Sports games."
+  },
+  {
+    "id": "gaming-esports",
+    "topic": "Esports",
+    "keywords": ["esports", "e-sports", "competitive gaming", "tournament", "pro gamer"],
+    "answer": "Esports is organized, competitive video gaming, often with professional teams, sponsorships, and large prize pools. Popular esports titles include League of Legends, Dota 2, Counter-Strike, Valorant, and Fortnite. Tournaments range from online qualifiers to large in-person events with live audiences."
+  },
+  {
+    "id": "gaming-engines",
+    "topic": "Game engines",
+    "keywords": ["game engine", "unity", "unreal", "godot"],
+    "answer": "Popular game engines include Unity (C#, widely used for 2D/3D and mobile games), Unreal Engine (C++/Blueprints, known for high-fidelity 3D graphics), and Godot (open-source, lightweight, supports GDScript and C#). Choice usually depends on the game's genre, target platform, and team familiarity."
+  },
+  {
+    "id": "gaming-multiplayer",
+    "topic": "Multiplayer networking basics",
+    "keywords": ["multiplayer", "netcode", "latency", "lag", "matchmaking"],
+    "answer": "Multiplayer games typically use either a client-server model (authoritative server prevents cheating, adds latency) or peer-to-peer (lower latency, harder to secure). Techniques like client-side prediction, lag compensation, and interpolation help hide network latency from players. Matchmaking systems pair players of similar skill, often using a rating system like Elo or TrueSkill."
+  },
+  {
+  "id": "KT-GAME-001",
+  "topic": "Gaming - Multiplayer Testing",
+  "keywords": [
+    "gaming",
+    "game",
+    "multiplayer",
+    "testing",
+    "qa",
+    "network",
+    "matchmaking",
+    "latency",
+    "lag"
+  ],
+  "answer": "Gaming testing includes gameplay testing, multiplayer testing, performance testing, graphics validation, audio testing, compatibility testing, security testing, payment testing, and regression testing. Multiplayer testing specifically validates matchmaking, synchronization, reconnect scenarios, latency handling, lobby creation, and network stability."
+},
+{
+    "id": "media and entertainment",
+    "topic": "M&E basics",
+    "keywords": ["Ott", "graphics", "CDN"],
+    "answer": "The Media & Entertainment domain focuses on creating, managing, delivering, and streaming digital content such as movies, TV shows, live sports, news, and music across multiple platforms like Web, Mobile, Smart TVs, and OTT applications."
+  }
+]
