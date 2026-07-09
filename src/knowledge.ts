@@ -38,15 +38,76 @@ export function loadKnowledgeBase(forceReload = false): KnowledgeEntry[] {
  * vector search if the KB grows large.
  */
 function countHits(message: string, entry: KnowledgeEntry): number {
+
   const lower = message.toLowerCase();
+
+  // Remove punctuation
+  const words = lower
+    .replace(/[^\w\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const stopWords = new Set([
+    "i",
+    "want",
+    "to",
+    "know",
+    "about",
+    "please",
+    "can",
+    "could",
+    "you",
+    "me",
+    "tell",
+    "give",
+    "let",
+    "need",
+    "what",
+    "how",
+    "is",
+    "are",
+    "the",
+    "of",
+    "a",
+    "an",
+    "for",
+    "in",
+    "on",
+    "as"
+  ]);
+
+  const filteredWords = words.filter(word => !stopWords.has(word));
+
   let hits = 0;
 
+  // Topic match gets higher score
+  const topic = entry.topic.toLowerCase();
+
+  for (const word of filteredWords) {
+    if (topic.includes(word)) {
+      hits += 3;
+    }
+  }
+
+  // Keyword matching
   for (const keyword of entry.keywords) {
+
     const kw = keyword.toLowerCase();
-    // Whole-word/phrase match (works for multi-word keywords like "battle royale" too)
-    const pattern = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    if (pattern.test(lower)) {
-      hits += 1;
+
+    // Exact phrase match
+    if (lower.includes(kw)) {
+      hits += 3;
+      continue;
+    }
+
+    // Partial word matching
+    for (const word of filteredWords) {
+      if (
+        kw.includes(word) ||
+        word.includes(kw)
+      ) {
+        hits += 1;
+      }
     }
   }
 

@@ -25,7 +25,7 @@ const rules: Rule[] = [
         : "Hello! What's your name?",
   },
   {
-    pattern: /my name is ([a-zA-Z' -]+)/i,
+    pattern: /([a-zA-Z' -]+)/i,
     reply: (m, ctx) => {
       ctx.userName = m[1].trim();
       console.log("After:", ctx);
@@ -33,10 +33,63 @@ const rules: Rule[] = [
     },
   },
   {
-    pattern: /\bhelp\b/i,
-    reply: () =>
-      'I can: greet you, tell you about gaming domain, ott domain,remember your name, tell the time, tell a joke, do simple math like "2 + 2", or just chat. Try "joke" or "time".',
-  },
+  pattern: /\bhelp\b/i,
+  reply: () =>
+`🎮 Welcome to the Gaming QA Knowledge Assistant!
+
+I can help QA Engineers, Senior QA, Test Leads, and QA Managers learn about the Gaming domain.
+
+I can answer questions related to:
+
+🎮 Gaming Basics
+• Gaming Domain Overview
+• Game Development Lifecycle
+• Game Architecture
+• Game Engines
+• Gaming Terminologies
+
+✅ QA Testing
+• Gameplay Testing
+• Functional Testing
+• Multiplayer Testing
+• Performance Testing
+• Graphics Testing
+• Audio Testing
+• Compatibility Testing
+
+🌐 Advanced Topics
+• Matchmaking
+• Network & Latency Testing
+• LiveOps
+• Security Testing
+• Cheat Prevention
+• Analytics Validation
+
+💳 Business Features
+• Payment Testing
+• Store & In-App Purchases
+• Game Economy
+• Rewards
+• Leaderboards
+
+👨‍💼 Test Lead Topics
+• Test Strategy
+• Test Planning
+• Production Smoke Testing
+• Defect Management
+• High-Risk Production Scenarios
+• Interview Preparation
+
+Example questions:
+• What is Gaming Testing?
+• Explain Multiplayer Testing.
+• What testing is required in Gaming?
+• How do you test Matchmaking?
+• Explain LiveOps.
+• What are the responsibilities of a Gaming Test Lead?
+
+Simply type your question naturally, and I'll do my best to answer it.`,
+},
   {
     pattern: /\b(joke)\b/i,
     reply: () => {

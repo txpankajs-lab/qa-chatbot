@@ -1,66 +1,552 @@
 [
   {
-    "id": "playwright-setup",
-    "topic": "Playwright setup",
-    "keywords": ["playwright", "setup", "install", "installation", "configure", "config"],
-    "answer": "To set up Playwright: 1) Install it with `npm init playwright@latest` (or add `@playwright/test` to an existing project with `npm install -D @playwright/test`). 2) Download the browser binaries with `npx playwright install`. 3) Write tests in a `tests/` folder using `import { test, expect } from '@playwright/test'`. 4) Add a `playwright.config.ts` to set your base URL, browsers, and (optionally) a `webServer` block to auto-start your app. 5) Run tests with `npx playwright test`, or `npx playwright test --headed` to watch them in a real browser window."
+    "id": "KT-GAME-001",
+    "topic": "Gaming Domain Overview",
+    "keywords": [
+      "gaming domain overview",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming Domain Overview. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "playwright-webserver",
-    "topic": "Playwright webServer config",
-    "keywords": ["webserver", "web server", "auto start", "start server", "before tests"],
-    "answer": "Playwright's `webServer` option in `playwright.config.ts` can start your app automatically before tests run and shut it down after. Set `command` to the command that boots your app, `url` to a health-check endpoint Playwright should poll, and `reuseExistingServer: true` so it won't restart a server you already have running locally."
+    "id": "KT-GAME-002",
+    "topic": "Game Development Lifecycle",
+    "keywords": [
+      "game development lifecycle",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Game Development Lifecycle. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "playwright-locators",
-    "topic": "Playwright locators",
-    "keywords": ["locator", "selector", "find element", "getbytestid", "getbyrole"],
-    "answer": "Playwright recommends user-facing locators over CSS/XPath selectors: `page.getByRole('button', { name: 'Send' })`, `page.getByText('Hello')`, or `page.getByTestId('chat-input')` (when your markup has `data-testid` attributes). These are more resilient to markup changes than raw CSS selectors."
+    "id": "KT-GAME-003",
+    "topic": "Gaming Terminologies",
+    "keywords": [
+      "gaming terminologies",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming Terminologies. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "gaming-genres",
-    "topic": "Video game genres",
-    "keywords": ["genre", "genres", "types of games", "fps", "moba", "rpg", "battle royale"],
-    "answer": "Common video game genres include: FPS (First-Person Shooter, e.g. combat from a first-person view), RPG (Role-Playing Game, character progression and story), MOBA (Multiplayer Online Battle Arena, team vs team lane-based combat), Battle Royale (many players, shrinking map, last one standing), Platformer, Strategy (RTS/turn-based), Simulation, and Sports games."
+    "id": "KT-GAME-004",
+    "topic": "Types of Games",
+    "keywords": [
+      "types of games",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Types of Games. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "gaming-esports",
-    "topic": "Esports",
-    "keywords": ["esports", "e-sports", "competitive gaming", "tournament", "pro gamer"],
-    "answer": "Esports is organized, competitive video gaming, often with professional teams, sponsorships, and large prize pools. Popular esports titles include League of Legends, Dota 2, Counter-Strike, Valorant, and Fortnite. Tournaments range from online qualifiers to large in-person events with live audiences."
+    "id": "KT-GAME-005",
+    "topic": "Game Architecture",
+    "keywords": [
+      "game architecture",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Game Architecture. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "gaming-engines",
-    "topic": "Game engines",
-    "keywords": ["game engine", "unity", "unreal", "godot"],
-    "answer": "Popular game engines include Unity (C#, widely used for 2D/3D and mobile games), Unreal Engine (C++/Blueprints, known for high-fidelity 3D graphics), and Godot (open-source, lightweight, supports GDScript and C#). Choice usually depends on the game's genre, target platform, and team familiarity."
+    "id": "KT-GAME-006",
+    "topic": "Gaming Platforms",
+    "keywords": [
+      "gaming platforms",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming Platforms. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-    "id": "gaming-multiplayer",
-    "topic": "Multiplayer networking basics",
-    "keywords": ["multiplayer", "netcode", "latency", "lag", "matchmaking"],
-    "answer": "Multiplayer games typically use either a client-server model (authoritative server prevents cheating, adds latency) or peer-to-peer (lower latency, harder to secure). Techniques like client-side prediction, lag compensation, and interpolation help hide network latency from players. Matchmaking systems pair players of similar skill, often using a rating system like Elo or TrueSkill."
+    "id": "KT-GAME-007",
+    "topic": "Game Engines",
+    "keywords": [
+      "game engines",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Game Engines. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   },
   {
-  "id": "KT-GAME-001",
-  "topic": "Gaming - Multiplayer Testing",
-  "keywords": [
-    "gaming",
-    "game",
-    "multiplayer",
-    "testing",
-    "qa",
-    "network",
-    "matchmaking",
-    "latency",
-    "lag"
-  ],
-  "answer": "Gaming testing includes gameplay testing, multiplayer testing, performance testing, graphics validation, audio testing, compatibility testing, security testing, payment testing, and regression testing. Multiplayer testing specifically validates matchmaking, synchronization, reconnect scenarios, latency handling, lobby creation, and network stability."
-},
-{
-    "id": "media and entertainment",
-    "topic": "M&E basics",
-    "keywords": ["Ott", "graphics", "CDN"],
-    "answer": "The Media & Entertainment domain focuses on creating, managing, delivering, and streaming digital content such as movies, TV shows, live sports, news, and music across multiple platforms like Web, Mobile, Smart TVs, and OTT applications."
+    "id": "KT-GAME-008",
+    "topic": "Gaming Business Model",
+    "keywords": [
+      "gaming business model",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming Business Model. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-009",
+    "topic": "LiveOps",
+    "keywords": [
+      "liveops",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains LiveOps. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-010",
+    "topic": "Gaming SDLC vs Traditional SDLC",
+    "keywords": [
+      "gaming sdlc vs traditional sdlc",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming SDLC vs Traditional SDLC. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-011",
+    "topic": "Gameplay Testing",
+    "keywords": [
+      "gameplay testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gameplay Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-012",
+    "topic": "Character Testing",
+    "keywords": [
+      "character testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Character Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-013",
+    "topic": "Controls & Input Testing",
+    "keywords": [
+      "controls & input testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Controls & Input Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-014",
+    "topic": "Mission & Quest Testing",
+    "keywords": [
+      "mission & quest testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Mission & Quest Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-015",
+    "topic": "Save & Resume Testing",
+    "keywords": [
+      "save & resume testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Save & Resume Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-016",
+    "topic": "Checkpoint Validation",
+    "keywords": [
+      "checkpoint validation",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Checkpoint Validation. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-017",
+    "topic": "Inventory Testing",
+    "keywords": [
+      "inventory testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Inventory Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-018",
+    "topic": "Achievement Testing",
+    "keywords": [
+      "achievement testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Achievement Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-019",
+    "topic": "AI/NPC Testing",
+    "keywords": [
+      "ai/npc testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains AI/NPC Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-020",
+    "topic": "Tutorial & Onboarding Testing",
+    "keywords": [
+      "tutorial & onboarding testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Tutorial & Onboarding Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-021",
+    "topic": "Matchmaking Testing",
+    "keywords": [
+      "matchmaking testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Matchmaking Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-022",
+    "topic": "Lobby Testing",
+    "keywords": [
+      "lobby testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Lobby Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-023",
+    "topic": "Friend Invite Testing",
+    "keywords": [
+      "friend invite testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Friend Invite Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-024",
+    "topic": "Voice & Chat Testing",
+    "keywords": [
+      "voice & chat testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Voice & Chat Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-025",
+    "topic": "Player Synchronization",
+    "keywords": [
+      "player synchronization",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Player Synchronization. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-026",
+    "topic": "Reconnection Testing",
+    "keywords": [
+      "reconnection testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Reconnection Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-027",
+    "topic": "Host Migration",
+    "keywords": [
+      "host migration",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Host Migration. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-028",
+    "topic": "Cross Platform Testing",
+    "keywords": [
+      "cross platform testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Cross Platform Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-029",
+    "topic": "Lag Compensation",
+    "keywords": [
+      "lag compensation",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Lag Compensation. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-030",
+    "topic": "Network Latency Testing",
+    "keywords": [
+      "network latency testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Network Latency Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-031",
+    "topic": "Performance Testing",
+    "keywords": [
+      "performance testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Performance Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-032",
+    "topic": "FPS Testing",
+    "keywords": [
+      "fps testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains FPS Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-033",
+    "topic": "Memory Leak Testing",
+    "keywords": [
+      "memory leak testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Memory Leak Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-034",
+    "topic": "CPU & GPU Utilization",
+    "keywords": [
+      "cpu & gpu utilization",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains CPU & GPU Utilization. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-035",
+    "topic": "Device Compatibility Testing",
+    "keywords": [
+      "device compatibility testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Device Compatibility Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-036",
+    "topic": "Battery Consumption Testing",
+    "keywords": [
+      "battery consumption testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Battery Consumption Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-037",
+    "topic": "Loading Time Testing",
+    "keywords": [
+      "loading time testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Loading Time Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-038",
+    "topic": "Network Switching Testing",
+    "keywords": [
+      "network switching testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Network Switching Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-039",
+    "topic": "Crash Testing",
+    "keywords": [
+      "crash testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Crash Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-040",
+    "topic": "Stress & Scalability Testing",
+    "keywords": [
+      "stress & scalability testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Stress & Scalability Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-041",
+    "topic": "Payment Testing",
+    "keywords": [
+      "payment testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Payment Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-042",
+    "topic": "Store & In-App Purchase Testing",
+    "keywords": [
+      "store & in-app purchase testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Store & In-App Purchase Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-043",
+    "topic": "Reward & Daily Bonus Testing",
+    "keywords": [
+      "reward & daily bonus testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Reward & Daily Bonus Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-044",
+    "topic": "Game Economy Testing",
+    "keywords": [
+      "game economy testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Game Economy Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-045",
+    "topic": "Leaderboard Testing",
+    "keywords": [
+      "leaderboard testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Leaderboard Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-046",
+    "topic": "Analytics Validation",
+    "keywords": [
+      "analytics validation",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Analytics Validation. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-047",
+    "topic": "Security & Cheat Prevention",
+    "keywords": [
+      "security & cheat prevention",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Security & Cheat Prevention. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-048",
+    "topic": "Production Smoke Testing",
+    "keywords": [
+      "production smoke testing",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Production Smoke Testing. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-049",
+    "topic": "Gaming Test Strategy",
+    "keywords": [
+      "gaming test strategy",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Gaming Test Strategy. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
+  },
+  {
+    "id": "KT-GAME-050",
+    "topic": "Real Production Defects & High Risk Scenarios",
+    "keywords": [
+      "real production defects & high risk scenarios",
+      "gaming",
+      "qa",
+      "testing"
+    ],
+    "answer": "This knowledge article explains Real Production Defects & High Risk Scenarios. Include overview, why it matters, QA objectives, key test scenarios, common production defects, best practices, and interview tips. (Expand this answer with your domain-specific content.)"
   }
 ]
