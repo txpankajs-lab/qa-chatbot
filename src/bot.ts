@@ -8,6 +8,7 @@ import { findKnowledgeAnswer } from "./knowledge";
 
 export interface ChatContext {
   userName?: string;
+  waitingForName?: boolean;
   history: { role: "user" | "bot"; text: string }[];
 }
 
@@ -18,35 +19,34 @@ interface Rule {
 
 const rules: Rule[] = [
   {
-    pattern: /\b(hi|hello|hey|yo)\b/i,
-    reply: (_m, ctx) =>
-      ctx.userName
-        ? `Hello again, ${ctx.userName}! How can I help you?`
-        : "Hello! What's your name?",
-  },
-  {
-    pattern: /([a-zA-Z' -]+)/i,
-    reply: (m, ctx) => {
-      ctx.userName = m[1].trim();
-      console.log("After:", ctx);
-      return `Nice to meet you, ${ctx.userName}! Ask me for "help" to see what I can do.`;
+    pattern: /^(hi|hello|hey|yo)$/i,
+    reply: (_m, ctx) => {
+      if (ctx.userName) {
+        return `Hello again, ${ctx.userName}! 👋 How can I help you today?`;
+      }
+
+      ctx.waitingForName = true;
+      return "Hello! 👋 What's your name?";
     },
   },
+
   {
-  pattern: /\bhelp\b/i,
-  reply: () =>
+    pattern: /\bhelp\b/i,
+    reply: () =>
 `🎮 Welcome to the Gaming QA Knowledge Assistant!
 
-I can help QA Engineers, Senior QA, Test Leads, and QA Managers learn about the Gaming domain.
+I can help QA Engineers, Senior QA, Test Leads, and QA Managers understand the Gaming domain.
 
-I can answer questions related to:
+━━━━━━━━━━━━━━━━━━━━━━━
 
 🎮 Gaming Basics
 • Gaming Domain Overview
 • Game Development Lifecycle
-• Game Architecture
-• Game Engines
 • Gaming Terminologies
+• Game Engines
+• Game Architecture
+
+━━━━━━━━━━━━━━━━━━━━━━━
 
 ✅ QA Testing
 • Gameplay Testing
@@ -56,87 +56,97 @@ I can answer questions related to:
 • Graphics Testing
 • Audio Testing
 • Compatibility Testing
+• Regression Testing
+
+━━━━━━━━━━━━━━━━━━━━━━━
 
 🌐 Advanced Topics
 • Matchmaking
-• Network & Latency Testing
+• Network Testing
+• Latency
 • LiveOps
 • Security Testing
 • Cheat Prevention
 • Analytics Validation
 
+━━━━━━━━━━━━━━━━━━━━━━━
+
 💳 Business Features
 • Payment Testing
-• Store & In-App Purchases
-• Game Economy
+• Store Testing
+• In-App Purchases
 • Rewards
 • Leaderboards
+• Game Economy
 
-👨‍💼 Test Lead Topics
+━━━━━━━━━━━━━━━━━━━━━━━
+
+👨‍💼 QA Lead Topics
 • Test Strategy
 • Test Planning
 • Production Smoke Testing
 • Defect Management
-• High-Risk Production Scenarios
-• Interview Preparation
+• High Risk Scenarios
+• Interview Questions
+• Best Practices
 
-Example questions:
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Example Questions
+
 • What is Gaming Testing?
 • Explain Multiplayer Testing.
+• Explain Matchmaking.
 • What testing is required in Gaming?
-• How do you test Matchmaking?
-• Explain LiveOps.
-• What are the responsibilities of a Gaming Test Lead?
+• What are production defects in Gaming?
+• How do you test Leaderboards?
+• What is LiveOps?
+• Explain Game Economy.
+• Responsibilities of a Gaming Test Lead.
 
-Simply type your question naturally, and I'll do my best to answer it.`,
-},
+Simply ask your question naturally and I'll provide a QA-focused answer.`,
+  },
+
   {
-    pattern: /\b(joke)\b/i,
+    pattern: /\bjoke\b/i,
     reply: () => {
       const jokes = [
         "Why do programmers prefer dark mode? Because light attracts bugs.",
         "There are 10 types of people: those who understand binary and those who don't.",
-        "I would tell you a UDP joke, but you might not get it.",
+        "I would tell you a UDP joke, but you might not get it."
       ];
+
       return jokes[Math.floor(Math.random() * jokes.length)];
     },
   },
+
   {
     pattern: /\btime\b/i,
-    reply: () => `It is currently ${new Date().toLocaleTimeString()} (server time).`,
+    reply: () => `Current server time is ${new Date().toLocaleTimeString()}.`,
   },
+
   {
     pattern: /(-?\d+(\.\d+)?)\s*([+\-*/])\s*(-?\d+(\.\d+)?)/,
     reply: (m) => {
-      const a = parseFloat(m[1]);
-      const op = m[3];
-      const b = parseFloat(m[4]);
-      let result: number;
-      switch (op) {
-        case "+":
-          result = a + b;
-          break;
-        case "-":
-          result = a - b;
-          break;
-        case "*":
-          result = a * b;
-          break;
-        case "/":
-          result = b === 0 ? NaN : a / b;
-          break;
-        default:
-          result = NaN;
+      const a = Number(m[1]);
+      const b = Number(m[4]);
+
+      switch (m[3]) {
+        case "+": return `${a} + ${b} = ${a + b}`;
+        case "-": return `${a} - ${b} = ${a - b}`;
+        case "*": return `${a} * ${b} = ${a * b}`;
+        case "/": return b === 0 ? "Division by zero is not allowed." : `${a} / ${b} = ${a / b}`;
+        default: return "Unable to calculate.";
       }
-      return Number.isNaN(result)
-        ? "I couldn't compute that (division by zero?)."
-        : `${a} ${op} ${b} = ${result}`;
     },
   },
+
   {
-    pattern: /\b(bye|goodbye|see ya|exit|quit)\b/i,
+    pattern: /\b(bye|goodbye|exit|quit)\b/i,
     reply: (_m, ctx) =>
-      ctx.userName ? `Goodbye, ${ctx.userName}! Come back soon.` : "Goodbye! Come back soon.",
+      ctx.userName
+        ? `Goodbye ${ctx.userName}! Have a great day. 👋`
+        : "Goodbye! 👋",
   },
 ];
 
@@ -148,10 +158,33 @@ const fallbacks = [
 
 export function getBotReply(userMessage: string, ctx: ChatContext): string {
   const trimmed = userMessage.trim();
-  if (trimmed.length === 0) {
+
+  if (!trimmed) {
     return "Say something and I'll respond!";
   }
 
+  // If bot is waiting for user's name
+  if (ctx.waitingForName) {
+    if (/^[A-Za-z]{2,20}$/.test(trimmed)) {
+      ctx.userName = trimmed;
+      ctx.waitingForName = false;
+
+      return `Nice to meet you, ${ctx.userName}! Type "help" to explore everything I can help you with.`;
+    }
+
+    if (/^(my name is|i am|i'm)\s+([A-Za-z ]+)$/i.test(trimmed)) {
+      const match = trimmed.match(/^(my name is|i am|i'm)\s+([A-Za-z ]+)$/i)!;
+
+      ctx.userName = match[2].trim();
+      ctx.waitingForName = false;
+
+      return `Nice to meet you, ${ctx.userName}! Type "help" to explore everything I can help you with.`;
+    }
+
+    return "Please enter only your first name (Example: Alex).";
+  }
+
+  // Small talk rules
   for (const rule of rules) {
     const match = trimmed.match(rule.pattern);
     if (match) {
@@ -159,11 +192,11 @@ export function getBotReply(userMessage: string, ctx: ChatContext): string {
     }
   }
 
-  // No small-talk rule matched — check the knowledge base (Playwright, gaming, etc.)
-  // before giving up with a generic fallback.
-  const knowledgeAnswer = findKnowledgeAnswer(trimmed);
-  if (knowledgeAnswer) {
-    return knowledgeAnswer;
+  // Knowledge Base
+  const answer = findKnowledgeAnswer(trimmed);
+
+  if (answer) {
+    return answer;
   }
 
   return fallbacks[Math.floor(Math.random() * fallbacks.length)];
