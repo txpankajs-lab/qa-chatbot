@@ -35,7 +35,7 @@ const rules: Rule[] = [
   {
     pattern: /\bhelp\b/i,
     reply: () =>
-      'I can: greet you, remember your name, tell the time, tell a joke, do simple math like "2 + 2", or just chat. Try "joke" or "time".',
+      'I can: greet you, tell you about gaming domain, ott domain,remember your name, tell the time, tell a joke, do simple math like "2 + 2", or just chat. Try "joke" or "time".',
   },
   {
     pattern: /\b(joke)\b/i,
